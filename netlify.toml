@@ -1,0 +1,16 @@
+# Keep the /api proxies in step with vite.config.js.
+[[redirects]]
+  from = "/api/deezer/*"
+  to = "https://api.deezer.com/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/api/lrclib/*"
+  to = "https://lrclib.net/api/:splat"
+  status = 200
+
+# Lets links such as /songs/123 open directly.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

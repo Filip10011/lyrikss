@@ -5,6 +5,7 @@ import { DetailsHeader, Error, Loader, RelatedSongs } from "../components";
 
 import { setActiveSong, playPause } from "../redux/features/playerSlice";
 import {
+  useGetLyricsQuery,
   useGetSongDetailsQuery,
   useGetSongRelatedQuery,
 } from "../redux/services/shazamCore";
@@ -21,6 +22,14 @@ const SongDetails = () => {
   } = useGetSongRelatedQuery({ songid });
   const { data: songData, isFetching: isFetchingSongDetails } =
     useGetSongDetailsQuery({ songid });
+  const { data: lyrics, isFetching: isFetchingLyrics } = useGetLyricsQuery(
+    {
+      title: songData?.title,
+      artist: songData?.subtitle,
+      duration: songData?.duration,
+    },
+    { skip: !songData }
+  );
 
   if (isFetchingSongDetails && isFetchinRelatedSongs)
     return <Loader title="Searching song details" />;
@@ -44,8 +53,8 @@ const SongDetails = () => {
         <h2 className="text-white text-3xl font-bold">Lyrics:</h2>
 
         <div className="mt-5">
-          {songData?.sections[1].type === "LYRICS" ? (
-            songData?.sections[1]?.text.map((line, i) => (
+          {lyrics?.length ? (
+            lyrics.map((line, i) => (
               <p
                 key={`lyrics-${line}-${i}`}
                 className="text-gray-400 text-base my-1"
@@ -55,7 +64,7 @@ const SongDetails = () => {
             ))
           ) : (
             <p className="text-gray-400 text-base my-1">
-              Sorry, No lyrics found!
+              {isFetchingLyrics ? "Loading lyrics..." : "Sorry, No lyrics found!"}
             </p>
           )}
         </div>
