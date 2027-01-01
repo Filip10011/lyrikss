@@ -19,7 +19,7 @@ export const shazamCoreApi = createApi({
       query: (genre) => `/charts/genre-world?genre_code=${genre}`,
     }),
     getSongsByCountry: builder.query({
-      query: (countryCode) => `/charts/country?country_code=HR`,
+      query: (countryCode) => `/charts/country?country_code=${countryCode}`,
     }),
     getSongsBySearch: builder.query({
       query: (searchTerm) =>
