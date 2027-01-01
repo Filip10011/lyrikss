@@ -9,7 +9,7 @@ const AroundYou = () => {
   const [country, setCountry] = useState("");
   const [loading, setLoading] = useState(true);
   const { activeSong, isPlaying } = useSelector((state) => state.player);
-  const { data, isFetching, error } = useGetSongsByCountryQuery(country);
+  const { data, isFetching, error } = useGetSongsByCountryQuery(country, { skip: !country });
 
   useEffect(() => {
     axios
@@ -19,12 +19,12 @@ const AroundYou = () => {
       .then((res) => setCountry(res?.data?.location.country))
       .catch((err) => console.log(err))
       .finally(() => setLoading(false));
-  }, [country]);
+  }, []);
 
-  if (isFetching && loading)
+  if (loading || isFetching)
     return <Loader title="Loading Songs around you..." />;
 
-  if (error && country !== "") return <Error />;
+  if (error || !country) return <Error />;
 
   return (
     <div className="flex flex-col">
