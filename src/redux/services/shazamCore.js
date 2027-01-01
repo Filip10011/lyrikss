@@ -67,7 +67,7 @@ const toArtistDetails = (artist, tracks) => ({
 // Keeps "Top Poland" and drops yearly and themed lists such as "Top Poland 2025".
 const toCountryCharts = ({ data }) =>
   data
-    .filter(({ title }) => /^Top (?!Women|Femmes)\D+$/.test(title))
+    .filter(({ title }) => /^Top (?!Women|Femmes|Mujeres|Mulheres|Songcatcher)\D+$/i.test(title))
     .map(({ id, title }) => ({ id: String(id), name: title.slice(4) }));
 
 // "Song (feat. Someone)" is usually listed as "Song" in lyrics databases.
